@@ -1,0 +1,4 @@
+[build]
+  # Netlify runs this on every deploy; set BACKEND_URL in Site settings > Environment variables.
+  command = "bash deploy/build_netlify.sh"
+  publish = "dist"

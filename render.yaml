@@ -1,0 +1,14 @@
+# Render Blueprint: free Python web service for the backend (it also serves the frontend itself).
+services:
+  - type: web
+    name: ustoz-radar-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/meta
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: GEMINI_API_KEY   # optional; without it the offline AI mock is used
+        sync: false

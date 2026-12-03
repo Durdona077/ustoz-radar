@@ -108,3 +108,8 @@ Working end-to-end (verified by Playwright, zero console errors; 7 unit tests gr
 - 2026-12-02 (session 2): added `stats.py`, `as_of` time travel in ranking, student Progress report, teacher Insights tab, week-over-week bars/deltas, full UI redesign (new style.css, charts.js, views.js), 5 new tests (12 total), seeded 2 weeks of activity. Fixed shadowing risk by importing stats as `wk` in main.py (main.py uses `st` as a local variable name).
 - Growth→score mapping and 70% flag threshold are our assumptions (PDF silent).
 - 2026-12-02 (session 3): Biology subject (teacher 20); profiles with generated avatars, library, to-do, badges (4E).
+
+## 9. DEPLOYMENT (added 2026-12-03)
+- Netlify hosts static files only, so: backend -> Render (free, `render.yaml`), frontend -> Netlify. `netlify.toml` runs `deploy/build_netlify.sh`, which copies the frontend to `dist/` (index.html at root, assets under `/static/`) and writes `dist/_redirects` proxying `/api/*` to the Render URL (env var `BACKEND_URL`). No CORS needed.
+- Render alone also works (the backend serves the frontend). Free tier sleeps after ~15 min idle (first request ~50 s) and SQLite resets on restart (it reseeds) - wake it before a demo. Netlify proxy times out at ~26 s, so wake the backend first.
+- Optional `GEMINI_API_KEY` env var on Render; without it the offline mock is used.
